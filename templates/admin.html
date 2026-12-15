@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Lost & Found</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="nav">
+    <h2>Lost & Found</h2>
+    <div>
+        <a href="/home">Home</a>
+        <a href="/add">Add</a>
+        <a href="/view">View</a>
+        <a href="/admin">Admin</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+
+<div class="admin-container">
+    {% for item in items %}
+        <div class="admin-item-card">
+
+            <h3>{{ item[1] }}</h3>
+
+            <p><strong>Description:</strong> {{ item[2] }}</p>
+            <p><strong>Status:</strong> {{ item[3] }}</p>
+            <p><strong>Location:</strong> {{ item[4] }}</p>
+            <p><strong>Phone:</strong> {{ item[6] }}</p>
+
+            <!-- STATUS DISPLAY -->
+            {% if item[3] == 'Found' %}
+                <p style="color:#00e676; font-weight:bold;">Found ✅</p>
+
+            {% elif item[5] == 'Pending' %}
+
+                <form action="/approve/{{ item[0] }}" method="post" style="display:inline;">
+                    <button type="submit" class="approve-btn">Approve</button>
+                </form>
+
+                <form action="/reject/{{ item[0] }}" method="post" style="display:inline;">
+                    <button type="submit" class="reject-btn">Reject</button>
+                </form>
+
+            {% elif item[5] == 'Approved' %}
+                <p style="color:green; font-weight:bold;">Approved ✅</p>
+
+            {% elif item[5] == 'Rejected' %}
+                <p style="color:red; font-weight:bold;">Rejected ❌</p>
+
+            {% endif %}
+
+        </div>
+    {% else %}
+        <p>No items submitted yet.</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>
