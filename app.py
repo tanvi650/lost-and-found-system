@@ -15,12 +15,14 @@ app.secret_key = os.getenv("FLASK_SECRET_KEY")
 
 
 # ---------- DB ----------
+
 conn = psycopg2.connect(
     dbname="lostfound",
     user="postgres",
-    password="your_password_here",
+    password=os.getenv("Tanvirt23#"),
     host="localhost",
     port="5432"
+)
 )
 cur = conn.cursor()
 
